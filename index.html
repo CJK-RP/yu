@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yû — Du Voile Écarlate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Marcellus&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#070409;
+  --void2:#0e0712;
+  --oxblood:#4a0d22;
+  --oxblood2:#6b1230;
+  --wine:#2a0f2e;
+  --violet:#3d1746;
+  --violet-lit:#7a3a86;
+  --rose:#c76a93;
+  --rose-lit:#e7a6bf;
+  --scarlet:#c0334e;
+  --gold:#b8923f;
+  --gold-lit:#e6c878;
+  --parch:#ecdce4;
+  --ash:#b598ab;
+  --hair:rgba(184,146,63,0.30);
+  --hair-soft:rgba(184,146,63,0.13);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; color:var(--parch);
+  font-family:'Cormorant',serif; font-weight:400;
+  font-size:18px; line-height:1.66; letter-spacing:.005em;
+  background:var(--void);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+/* ====== AMBIENT BACKGROUND : the veils of Nythera ====== */
+.veils{position:fixed; inset:0; z-index:-2; overflow:hidden; background:
+  radial-gradient(1200px 760px at 80% -10%, rgba(150,25,55,0.34), transparent 60%),
+  radial-gradient(1000px 720px at 5% 18%, rgba(70,22,80,0.40), transparent 58%),
+  radial-gradient(900px 900px at 50% 118%, rgba(120,18,46,0.30), transparent 60%),
+  linear-gradient(165deg,#0a0510 0%, #070409 50%, #0c0512 100%);}
+.veils::before,.veils::after{content:"";position:absolute;inset:-20% -20%;
+  background:radial-gradient(closest-side, rgba(199,106,147,0.10), transparent 70%);
+  filter:blur(30px); mix-blend-mode:screen;}
+.veils::before{animation:drift1 26s ease-in-out infinite;}
+.veils::after{background:radial-gradient(closest-side, rgba(122,58,134,0.12), transparent 70%);
+  animation:drift2 34s ease-in-out infinite;}
+@keyframes drift1{0%,100%{transform:translate(-8%,-6%) scale(1.05);}50%{transform:translate(10%,8%) scale(1.2);}}
+@keyframes drift2{0%,100%{transform:translate(12%,4%) scale(1.1);}50%{transform:translate(-10%,-8%) scale(1.25);}}
+/* faint embers */
+.ember{position:fixed; z-index:-1; width:3px;height:3px;border-radius:50%;
+  background:var(--rose-lit); box-shadow:0 0 8px 2px rgba(231,166,191,0.7);
+  opacity:.0; animation:rise linear infinite;}
+@keyframes rise{0%{transform:translateY(20px);opacity:0;}10%{opacity:.7;}90%{opacity:.5;}100%{transform:translateY(-110vh);opacity:0;}}
+
+.wrap{max-width:1240px; margin:0 auto; padding:0 32px 90px; position:relative;}
+
+/* ====== HERO ====== */
+header{min-height:96vh; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:20px; position:relative;}
+@media(max-width:880px){header{grid-template-columns:1fr; min-height:auto; padding-top:40px; text-align:center;}}
+.hero-text{position:relative; z-index:3;}
+.house{font-family:'Marcellus',serif; font-size:12px; letter-spacing:.5em; text-transform:uppercase;
+  color:var(--gold-lit); opacity:.9; margin-bottom:26px;}
+.hero-text h1{font-family:'Marcellus',serif; font-weight:400; margin:0; line-height:.82;
+  font-size:clamp(110px,20vw,240px); color:#f6e9ef;
+  text-shadow:0 0 50px rgba(192,51,78,0.6), 0 2px 2px rgba(0,0,0,.6); letter-spacing:.02em;}
+.hero-text h1 .dia{color:var(--scarlet); text-shadow:0 0 60px rgba(192,51,78,.9);}
+.veil-title{font-family:'Cormorant',serif; font-style:italic; font-weight:500;
+  font-size:clamp(24px,4vw,42px); color:var(--rose-lit); margin:6px 0 0; letter-spacing:.06em;}
+.tagline{font-size:20px; color:var(--ash); margin-top:22px; max-width:30ch;}
+@media(max-width:880px){.tagline{margin-left:auto;margin-right:auto;}}
+.hero-fig{position:relative; z-index:2; justify-self:center;}
+.hero-fig img{width:min(46vw,560px); height:auto; display:block;
+  filter:drop-shadow(0 30px 60px rgba(0,0,0,.7)) drop-shadow(0 0 40px rgba(150,30,70,.4));
+  animation:floaty 9s ease-in-out infinite;}
+@media(max-width:880px){.hero-fig img{width:min(82vw,420px);}}
+@keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+.scrollcue{position:absolute; bottom:26px; left:50%; transform:translateX(-50%);
+  font-family:'Marcellus',serif; font-size:11px; letter-spacing:.4em; text-transform:uppercase; color:var(--ash);
+  opacity:.7;}
+.scrollcue::after{content:"";display:block;width:1px;height:40px;margin:12px auto 0;
+  background:linear-gradient(var(--gold),transparent); animation:pulse 2.4s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:.2;}50%{opacity:1;}}
+
+/* ====== SECTION SCAFFOLD ====== */
+.sec-label{display:flex; align-items:center; gap:18px; margin:0 0 34px;}
+.sec-label .num{font-family:'Marcellus',serif; font-size:13px; color:var(--scarlet); letter-spacing:.2em;}
+.sec-label h2{font-family:'Marcellus',serif; font-weight:400; margin:0; white-space:nowrap;
+  font-size:clamp(26px,4vw,44px); color:#f1e2e9; letter-spacing:.08em;}
+.sec-label .line{flex:1; height:1px; background:linear-gradient(90deg,var(--hair),transparent);}
+section{padding:70px 0; position:relative;}
+
+/* panel : translucent veil card */
+.panel{position:relative; border:1px solid var(--hair); border-radius:2px;
+  background:linear-gradient(180deg, rgba(74,13,34,0.30), rgba(14,7,18,0.55));
+  backdrop-filter:blur(2px);
+  box-shadow:0 24px 60px rgba(0,0,0,.45), inset 0 0 50px rgba(0,0,0,.35);}
+.panel::after{content:"";position:absolute;inset:6px;border:1px solid var(--hair-soft);
+  border-radius:2px;pointer-events:none;}
+.panel .corner{position:absolute;width:16px;height:16px;border:1.5px solid var(--gold);z-index:2;}
+.panel .corner.tl{top:-1px;left:-1px;border-right:none;border-bottom:none;}
+.panel .corner.tr{top:-1px;right:-1px;border-left:none;border-bottom:none;}
+.panel .corner.bl{bottom:-1px;left:-1px;border-right:none;border-top:none;}
+.panel .corner.br{bottom:-1px;right:-1px;border-left:none;border-top:none;}
+
+.eyebrow{font-family:'Marcellus',serif; font-size:11px; letter-spacing:.34em; text-transform:uppercase;
+  color:var(--gold-lit); margin:0 0 18px; display:flex; align-items:center; gap:12px;}
+.eyebrow::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--hair),transparent);}
+
+/* ====== IDENTITY ====== */
+.identity{display:grid; grid-template-columns:0.95fr 1.05fr; gap:40px; align-items:center;}
+@media(max-width:880px){.identity{grid-template-columns:1fr;}}
+.id-fig{justify-self:center; position:relative;}
+.id-fig img{width:min(34vw,360px); height:auto;
+  filter:drop-shadow(0 24px 44px rgba(0,0,0,.65)) drop-shadow(0 0 30px rgba(140,30,70,.35));}
+.id-rows .panel{padding:30px 32px;}
+.row{display:grid; grid-template-columns:auto 1fr; gap:18px; align-items:baseline;
+  padding:11px 0; border-bottom:1px dotted rgba(184,146,63,0.18);}
+.row:last-child{border-bottom:none;}
+.row dt{font-family:'Marcellus',serif; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--ash);}
+.row dd{margin:0; text-align:right; font-size:20px; color:var(--parch);}
+.row dd.bad{color:var(--rose-lit);}
+.traits{display:flex; flex-wrap:wrap; gap:9px; margin-top:24px;}
+.trait{font-family:'EB Garamond',serif; font-style:italic; font-size:15px;
+  padding:6px 15px; border:1px solid var(--hair); border-radius:30px;
+  background:rgba(107,18,48,0.28); color:var(--parch);}
+.detail-line{margin-top:18px; font-style:italic; color:var(--ash); font-size:16px;}
+
+/* ====== QUOTE BANNERS ====== */
+.veilquote{margin:0; padding:60px 24px; text-align:center; position:relative;}
+.veilquote p{font-family:'Cormorant',serif; font-style:italic; font-weight:500;
+  font-size:clamp(24px,3.6vw,40px); line-height:1.32; color:#f3e4ea; margin:0 auto; max-width:22ch;
+  text-shadow:0 0 34px rgba(192,51,78,.35);}
+.veilquote .mk{color:var(--scarlet); font-size:1.3em; vertical-align:-.1em;}
+
+/* ====== PACT ====== */
+.pact{display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center;}
+@media(max-width:880px){.pact{grid-template-columns:1fr;}}
+.pact .panel{padding:38px 40px;}
+.pact h3{font-family:'Marcellus',serif; font-weight:400; font-size:30px; margin:0 0 16px; color:var(--gold-lit); letter-spacing:.04em;}
+.pact p{margin:0 0 14px; color:#e3cfd9;}
+.pact p:last-child{margin-bottom:0;}
+.pact .seal{font-family:'EB Garamond',serif; font-style:italic; color:var(--rose-lit);}
+.pact-fig img{width:min(30vw,330px); filter:drop-shadow(0 24px 44px rgba(0,0,0,.6)) drop-shadow(0 0 28px rgba(140,30,70,.35));}
+.pact-fig{justify-self:center;}
+
+/* ====== SPELLS ====== */
+.illu-intro{max-width:62ch; margin:0 0 36px; font-size:20px; color:#e6d3dd;}
+.illu-intro b{color:var(--rose-lit); font-weight:600;}
+.spellwrap{display:grid; grid-template-columns:1.7fr 1fr; gap:40px; align-items:start;}
+@media(max-width:1000px){.spellwrap{grid-template-columns:1fr;}}
+.spells{display:grid; grid-template-columns:1fr 1fr; gap:2px 0; align-content:start;}
+@media(max-width:620px){.spells{grid-template-columns:1fr;}}
+.spell{padding:16px 22px; border-bottom:1px solid rgba(184,146,63,0.12); position:relative;}
+.spell::before{content:"";position:absolute;left:0;top:18px;width:5px;height:5px;transform:rotate(45deg);
+  background:var(--scarlet);box-shadow:0 0 8px var(--scarlet);opacity:.8;}
+.spell{padding-left:34px;}
+.spell-head{display:flex; flex-direction:column; margin-bottom:5px;}
+.spell-en{font-family:'Marcellus',serif; font-size:16px; color:var(--gold-lit); letter-spacing:.02em;}
+.spell-fr{font-family:'EB Garamond',serif; font-style:italic; font-size:14px; color:var(--ash);}
+.spell p{margin:0; font-size:15.5px; line-height:1.5; color:#d2bcc7;}
+.spell-fig{position:sticky; top:30px;}
+.spell-fig img{width:100%; filter:drop-shadow(0 20px 40px rgba(0,0,0,.6)) drop-shadow(0 0 24px rgba(140,30,70,.35));}
+.spell-fig .cap{font-family:'Marcellus',serif; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--ash); text-align:center; margin-top:14px;}
+
+/* ====== MARK ====== */
+.mark{display:grid; grid-template-columns:0.85fr 1.15fr; gap:40px; align-items:center;}
+@media(max-width:880px){.mark{grid-template-columns:1fr;}}
+.mark-fig{justify-self:center;}
+.mark-fig img{width:min(30vw,320px); filter:drop-shadow(0 24px 44px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(150,30,80,.4));}
+.mark .panel{padding:38px 40px;}
+.mark h3{font-family:'Marcellus',serif; font-weight:400; font-size:30px; margin:0 0 14px; color:var(--gold-lit);}
+.mark p{margin:0; color:#e3cfd9;}
+
+/* ====== WORLD ====== */
+.world-lede{max-width:64ch; margin:0 0 40px; font-size:21px; color:#e9d6e0; font-style:italic;}
+.world-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:26px;}
+@media(max-width:760px){.world-grid{grid-template-columns:1fr;}}
+.world-card{padding:30px 32px;}
+.world-card h4{font-family:'Marcellus',serif; font-weight:400; font-size:20px; letter-spacing:.06em;
+  color:var(--rose-lit); margin:0 0 12px;}
+.world-card p{margin:0; font-size:17px; color:#d6c0cb; line-height:1.62;}
+.world-card.span2{grid-column:1 / -1;}
+
+/* ====== HISTORY ====== */
+.story{display:grid; grid-template-columns:1fr; gap:0; position:relative; max-width:1240px;}
+.chapter{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; padding:30px 0;}
+.chapter.flip .ctext{order:2;}
+@media(max-width:880px){.chapter,.chapter.flip{grid-template-columns:1fr;} .chapter.flip .ctext{order:0;}}
+.ctext p{margin:0 0 16px; font-size:19px; color:#e1cdd7;}
+.ctext p:last-child{margin-bottom:0;}
+.ctext em{font-family:'EB Garamond',serif; font-style:italic; color:var(--rose-lit); font-size:1.05em;}
+.cfig{justify-self:center;}
+.cfig img{width:min(32vw,340px); filter:drop-shadow(0 26px 48px rgba(0,0,0,.62)) drop-shadow(0 0 30px rgba(140,30,70,.35));}
+.drop::first-letter{font-family:'Marcellus',serif; font-size:62px; line-height:.8; float:left;
+  padding:6px 12px 0 0; color:var(--gold-lit); text-shadow:0 0 26px rgba(192,51,78,.5);}
+
+/* palette */
+.palette{display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:10px;}
+.sw{display:flex; flex-direction:column; align-items:center; gap:8px; width:70px;}
+.sw i{width:34px;height:34px;transform:rotate(45deg);border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 0 14px rgba(0,0,0,.6);}
+.sw small{font-family:'Marcellus',serif; font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ash);}
+
+footer{text-align:center; padding-top:50px; margin-top:30px; border-top:1px solid var(--hair-soft);}
+footer .sig{font-family:'Marcellus',serif; font-size:12px; letter-spacing:.4em; text-transform:uppercase; color:var(--ash);}
+footer .dim{font-family:'EB Garamond',serif; font-style:italic; color:var(--rose); margin-top:10px; font-size:15px;}
+
+/* reveal animation — visible by default; JS opts-in to the entrance so content is never hidden if JS/observer fails */
+.js .reveal{opacity:0; transform:translateY(26px); transition:opacity .9s ease, transform .9s ease;}
+.js .reveal.in{opacity:1; transform:none;}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none !important;}
+  .reveal{opacity:1 !important; transform:none !important;}
+}
+@media print{
+  .veils,.ember,.scrollcue{display:none;}
+  body{background:#0a0510;}
+  .reveal{opacity:1;transform:none;}
+}
+</style>
+</head>
+<body>
+<div class="veils"></div>
+
+<div class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <header>
+    <div class="hero-text">
+      <div class="house">Maison des Ombres Pourpres · Nythera</div>
+      <h1>Y<span class="dia">û</span></h1>
+      <div class="veil-title">Du Voile Écarlate</div>
+    </div>
+    <div class="hero-fig">
+      <img src="https://i.imgur.com/lGyiC92.png" alt="Yû">
+    </div>
+    <div class="scrollcue">Lever le voile</div>
+  </header>
+
+  <!-- ============ IDENTITÉ ============ -->
+  <section>
+    <div class="sec-label reveal"><span class="num">I</span><h2>Identité</h2><span class="line"></span></div>
+    <div class="identity">
+      <div class="id-fig reveal"><img src="https://i.imgur.com/tQCU4JD.png" alt="Yû, debout"></div>
+      <div class="id-rows reveal">
+        <div class="panel">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <dl style="margin:0;">
+            <div class="row"><dt>Nom</dt><dd>Yû</dd></div>
+            <div class="row"><dt>Race</dt><dd>Démon · Succube</dd></div>
+            <div class="row"><dt>Âge</dt><dd>59 ans</dd></div>
+            <div class="row"><dt>Origine</dt><dd>Nythera</dd></div>
+            <div class="row"><dt>Taille</dt><dd>1 m 92</dd></div>
+            <div class="row"><dt>Troupe</dt><dd>Le Fil Sans Fin · membre active</dd></div>
+            <div class="row"><dt>Alignement</dt><dd class="bad">Chaotique Mauvaise</dd></div>
+          </dl>
+          <p class="eyebrow" style="margin-top:28px;">Tempérament</p>
+          <div class="traits">
+            <span class="trait">Vicieuse</span><span class="trait">Joueuse</span>
+            <span class="trait">Sadique</span><span class="trait">Sournoise</span>
+          </div>
+          <p class="eyebrow" style="margin-top:24px;">Détails physiques</p>
+          <div class="traits">
+            <span class="trait">Ailes membraneuses</span><span class="trait">Tatouages lumineux</span>
+            <span class="trait">Parfum ambré</span><span class="trait">Voix mélodieuse</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PACTE ============ -->
+  <section>
+    <div class="sec-label reveal"><span class="num">II</span><h2>Le Pacte</h2><span class="line"></span></div>
+    <div class="pact">
+      <div class="reveal">
+        <div class="panel">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <h3>Le contrat des âmes</h3>
+          <p>Création d'un contrat liant l'âme, offrant corps et âme du signataire à la succube s'il ne fait pas attention à ce qu'il signe. Seul ce qui est inscrit sur le contrat est valable ; aucune promesse verbale n'est prise en compte.</p>
+          <p class="seal">Pour revisionner le pacte, il suffit de penser très fort à celui-ci.</p>
+        </div>
+      </div>
+      <div class="pact-fig reveal"><img src="https://i.imgur.com/dgglLPG.png" alt="Yû, queue déployée"></div>
+    </div>
+  </section>
+
+  <!-- ============ ILLUSION / SORTS ============ -->
+  <section>
+    <div class="sec-label reveal"><span class="num">III</span><h2>Magie de l'Illusion</h2><span class="line"></span></div>
+    <p class="illu-intro reveal">Sorts issus de l'école d'illusion DnD, avec tous les sorts offensifs retirés. (La plupart son a des fins RP, car je sais pas encore comment fonctionne le RR, faut me dire si c'est possible.)</p>
+    <div class="spellwrap">
+      <div class="spells">
+
+        <article class="spell reveal">
+          <div class="spell-head"><span class="spell-en">Color Spray</span><span class="spell-fr">Pulvérisation de couleurs</span></div>
+          <p>Projette un cône de lumières vives qui aveugle temporairement les créatures.</p>
+        </article>
+
+        <article class="spell reveal">
+          <div class="spell-head"><span class="spell-en">Disguise Self</span><span class="spell-fr">Déguisement</span></div>
+          <p>Change l'apparence (vêtements, taille). Pas de modification corporelle de fond. Une inspection physique ou un jet d'Investigation le révèle.</p>
+        </article>
+
+        <article class="spell reveal">
+          <div class="spell-head"><span class="spell-en">Distort Value</span><span class="spell-fr">Déformation de valeur</span></div>
+          <p>Fait paraître un objet plus ou moins précieux qu'il ne l'est.</p>
+        </article>
+
+        <article class="spell reveal">
+          <div class="spell-head"><span class="spell-en">Illusory Script</span><span class="spell-fr">Écriture illusoire</span></div>
+          <p>Rituel. Crée un message lisible seulement par les destinataires choisis ; il paraît différent ou incompréhensible aux autres.</p>
+        </article>
+
+        <article class="spell reveal">
+          <div class="spell-head"><span class="spell-en">Blur</span><span class="spell-fr">Flou</span></div>
+          <p>Le corps devient flou, rendant les attaques désavantagées.</p>
+        </article>
+
+        <article class="spell reveal">
+          <div class="spell-head"><span class="spell-en">Magic Mouth</span><span class="spell-fr">Bouche magique</span></div>
+          <p>Rituel. Place un message ou un son déclenché par une condition sur un objet.</p>
+        </article>
+
+        <article class="spell reveal">
+          <div class="spell-head"><span class="spell-en">Mirror Image</span><span class="spell-fr">Image miroir</span></div>
+          <p>Crée trois doubles illusoires ; les attaques peuvent toucher un double à la place.</p>
+        </article>
+
+        <article class="spell reveal">
+          <div class="spell-head"><span class="spell-en">Nathair's Mischief</span><span class="spell-fr">Méchanceté de Nathair</span></div>
+          <p>Zone de chaos illusoire aux effets aléatoires (confusion, glissade, etc.).</p>
+        </article>
+
+        <article class="spell reveal">
+          <div class="spell-head"><span class="spell-en">Nystul's Magic Aura</span><span class="spell-fr">Aura magique de Nystul</span></div>
+          <p>Modifie l'aura magique d'un objet ou d'une créature (masque ou falsifie l'école de magie).</p>
+        </article>
+
+        <article class="spell reveal">
+          <div class="spell-head"><span class="spell-en">Phantasmal Force</span><span class="spell-fr">Force fantasmagorique</span></div>
+          <p>Crée une illusion dans l'esprit d'une cible (dégâts psychiques possibles si elle y croit).</p>
+        </article>
+
+        <article class="spell reveal">
+          <div class="spell-head"><span class="spell-en">Silence</span><span class="spell-fr">Silence</span></div>
+          <p>Rituel. Zone où aucun son ne peut être créé ni traversé.</p>
+        </article>
+
+        <article class="spell reveal">
+          <div class="spell-head"><span class="spell-en">Hypnotic Pattern</span><span class="spell-fr">Motif hypnotique</span></div>
+          <p>Motif lumineux qui charme et incapacite les créatures d'une zone.</p>
+        </article>
+
+        <article class="spell reveal">
+          <div class="spell-head"><span class="spell-en">Major Image</span><span class="spell-fr">Image majeure</span></div>
+          <p>Crée une image visuelle (objet, créature, phénomène) jusqu'à 5 m², avec son, odeur et température. Peut se déplacer.</p>
+        </article>
+
+        <article class="spell reveal">
+          <div class="spell-head"><span class="spell-en">Greater Invisibility</span><span class="spell-fr">Invisibilité supérieure</span></div>
+          <p>Invisibilité qui persiste même après une attaque ou un sort.</p>
+        </article>
+
+        <article class="spell reveal">
+          <div class="spell-head"><span class="spell-en">Hallucinatory Terrain</span><span class="spell-fr">Terrain hallucinatoire</span></div>
+          <p>Change l'apparence d'un terrain naturel sur une zone.</p>
+        </article>
+
+        <article class="spell reveal">
+          <div class="spell-head"><span class="spell-en">Dream</span><span class="spell-fr">Rêve</span></div>
+          <p>Entre en contact avec un dormeur pour communiquer.</p>
+        </article>
+
+        <article class="spell reveal">
+          <div class="spell-head"><span class="spell-en">Mislead</span><span class="spell-fr">Induire en erreur</span></div>
+          <p>Crée une illusion de soi tout en devenant invisible.</p>
+        </article>
+
+        <article class="spell reveal">
+          <div class="spell-head"><span class="spell-en">Seeming</span><span class="spell-fr">Apparence</span></div>
+          <p>Change l'apparence de plusieurs créatures (comme Disguise Self).</p>
+        </article>
+
+        <article class="spell reveal">
+          <div class="spell-head"><span class="spell-en">Programmed Illusion</span><span class="spell-fr">Illusion programmée</span></div>
+          <p>Illusion déclenchée par une condition (comme Magic Mouth, mais visuelle).</p>
+        </article>
+
+        <article class="spell reveal">
+          <div class="spell-head"><span class="spell-en">Project Image</span><span class="spell-fr">Projection d'image</span></div>
+          <p>Crée un double illusoire à très longue distance.</p>
+        </article>
+      </div>
+      <div class="spell-fig reveal">
+        <img src="https://i.imgur.com/sQ0IABd.png" alt="Yû à l'éventail">
+        <div class="cap">L'éventail des mirages</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LA MARQUE ============ -->
+  <section>
+    <div class="sec-label reveal"><span class="num">IV</span><h2>La Marque du Premier Soupir</h2><span class="line"></span></div>
+    <div class="mark">
+      <div class="mark-fig reveal"><img src="https://i.imgur.com/A3Y6Zhn.png" alt="Yû, détail des tatouages"></div>
+      <div class="reveal">
+        <div class="panel">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <h3>Rune de la première chasse</h3>
+          <p>Toutes les succubes portent une Marque du Premier Soupir, rune ou tatouage qui apparaît lors de leur première chasse réussie. Chez Yû, elle marque le bas-ventre : un tatouage luminescent. Cette marque confère un pouvoir unique, mais aussi une faiblesse. Yû l'a sacrifiée pour déchirer le Voile et fuir Nythera, elle n'a donc plus cette capacité.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MONDE ============ -->
+  <section>
+    <div class="sec-label reveal"><span class="num">V</span><h2>Nythera, le Voile Écarlate</h2><span class="line"></span></div>
+    <p class="world-lede reveal">Un plan démoniaque semi-matériel, situé entre le monde des mortels et les abysses. Ce n'est pas un enfer classique de feu et de soufre, mais un royaume de désir, d'illusion et de prédation élégante.</p>
+    <div class="world-grid">
+      <div class="panel world-card reveal">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <h4>Atmosphère</h4>
+        <p>Une nuit éternelle teintée de rouge profond et de violet. Le ciel est traversé de voiles lumineux évoquant des aurores boréales sanglantes. La lumière provient de cristaux de luxure, les cœurs ardents, qui flottent dans les airs et pulsent au rythme des émotions fortes.</p>
+      </div>
+      <div class="panel world-card reveal">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <h4>Géographie</h4>
+        <p>Des cités-palais flottantes aux architectures sensuelles et organiques : tours évoquant des corps enlacés, ponts faits de chaînes dorées. Des forêts de murmures aux feuilles en forme de lèvres ou de mains caressantes. Des mers de brume où l'on se noie dans ses propres fantasmes faute d'une volonté assez forte. Des jardins de plaisirs éternels où une nuit peut durer des siècles pour les mortels piégés.</p>
+      </div>
+      <div class="panel world-card reveal">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <h4>Société</h4>
+        <p>Hiérarchique et matriarcale. Succubes et incubes forment une caste noble de Courtisanes Infernales. Ce ne sont pas seulement des prédateurs, mais des manipulateurs d'âmes qui se nourrissent d'émotions intenses : désir, jalousie, amour, honte, extase, souffrance, etc...</p>
+      </div>
+      <div class="panel world-card reveal">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <h4>Place des succubes</h4>
+        <p>Les succubes sont regroupées en maisons ; Yû appartient à la Maison des Ombres Pourpres. Elles naissent de la concrétisation d'un désir mortel très puissant uni à une énergie démoniaque, puis sont élevées dès leur naissance et soumises à un entraînement rigoureux : art de la séduction et de l'illusion, maîtrise des contrats d'âmes, politique de cour. Toutes portent une Marque du Premier Soupir, qui confère un pouvoir unique mais aussi une faiblesse.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HISTOIRE ============ -->
+  <section>
+    <div class="sec-label reveal"><span class="num">VI</span><h2>Histoire</h2><span class="line"></span></div>
+    <div class="story">
+
+      <div class="chapter">
+        <div class="ctext reveal">
+          <p class="drop">Yû est née comme toutes les succubes de Nythera : d'un désir mortel assez fort pour fendre les Voiles. Un homme l'a invoquée sans le savoir ; la brume rouge a fait le reste. Personne ne sait ce qu'il est devenu, et personne ne pose la question. Ce qui naît du désir ne doit rien à celui qui l'a fait naître.</p>
+          <p>La Maison des Ombres Pourpres l'a recueillie et formée comme les autres : lire la faim sur un visage avant même qu'il ne parle, transformer un rêve en prison, tenir un contrat d'âme sans se blesser. On lui donnait des proies d'entraînement qu'elle vidait lentement, qu'elle laissait vivre pour mieux y revenir. Elle apprenait bien, ni plus vite ni plus lentement que les autres. <em>Une seule chose la distinguait vraiment : elle préférait l'attente au festin.</em></p>
+        </div>
+        <div class="cfig reveal"><img src="https://i.imgur.com/AWMFpsB.png" alt="Yû, accroupie"></div>
+      </div>
+
+      <div class="chapter flip">
+        <div class="ctext reveal">
+          <p>Sa première véritable chasse fit apparaître la Marque du Premier Soupir sur son bas-ventre, ce tatouage luminescent qui brûle quand le désir devient trop vrai. Avec lui, elle entra dans la cour des Voiles et apprit ce qui ne s'enseigne pas : les alliances nouées entre deux draps, les sourires qui cachent les lames. En quelques décennies, elle se bâtit une réputation discrète mais solide, une succube qu'on n'humilie pas deux fois.</p>
+          <p><em>Jusqu'à ce que quelqu'un ose le faire.</em></p>
+        </div>
+        <div class="cfig reveal"><img src="https://i.imgur.com/xQ808Fu.png" alt="Yû, assise"></div>
+      </div>
+
+      <div class="chapter">
+        <div class="ctext reveal">
+          <p>Approchant de la trentaine, elle fut publiquement brisée par une succube de la Maison des Serments Brisés, une maison rivale plus haut placée et bien plus arrogante. Humiliée devant toutes celles dont le regard compte, Yû ramassa ce qui restait de sa dignité sous les rires étouffés. Elle ne cria pas. Elle ne pleura pas. Elle commença simplement à préparer sa vengeance.</p>
+          <p>Pendant près de trois décennies, elle vécut sous une autre apparence, une illusion conservant les proportions de son corps d'origine afin de réduire les risques d'être décelée. Elle s'approcha lentement de sa rivale : une faveur par-ci, une confidence par-là, se rendant indispensable sans jamais devenir encombrante. Elle apprit le grain de sa voix quand elle se croyait seule, ses petits gestes, ses faiblesses. <em>L'autre finit par la désirer à son tour, sans jamais se douter de rien.</em></p>
+        </div>
+        <div class="cfig reveal"><img src="https://i.imgur.com/Vq20gyh.png" alt="Yû, posant"></div>
+      </div>
+
+      <div class="chapter flip">
+        <div class="ctext reveal">
+          <p>Et quand le moment vint, Yû ne la tua pas. Elle la but jusqu'à la dernière étincelle, jusqu'à ce qu'il ne reste plus rien : ni corps, ni essence, ni même le souvenir d'elle dans les abysses. <em>Un oubli total. Le seul tabou que Nythera refuse de nommer.</em></p>
+          <p>La Reine des Voiles comprit immédiatement le danger. Si une succube pouvait en effacer une autre pour de bon, aucune n'était plus à l'abri. Les chasseurs furent lancés le soir même. Yû n'attendit pas son tour. Elle sacrifia le pouvoir de sa Marque, celui-là même qui lui avait permis de consumer sa semblable, déchirant le Voile pour se jeter dans le monde mortel.</p>
+        </div>
+        <div class="cfig reveal"><img src="https://i.imgur.com/5E8kj6l.png" alt="Yû, debout de profil"></div>
+      </div>
+
+      <div class="chapter">
+        <div class="ctext reveal">
+          <p>C'est là qu'elle rencontra le Fil Sans Fin, cette troupe qui ne reste jamais longtemps au même endroit. Sous le nom de Yù, elle se rendit utile : illusions, pactes discrets, renseignements précieux. <em>Juste assez pour qu'ils l'emmènent avec eux, de plan en plan.</em></p>
+        </div>
+        <div class="cfig reveal"><img src="https://i.imgur.com/VOnp9f2.png" alt="Yû, accroupie pensive"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ PALETTE ============ -->
+  <section style="padding-top:30px;">
+    <div class="sec-label reveal"><span class="num">VII</span><h2>Palette</h2><span class="line"></span></div>
+    <div class="palette reveal">
+      <div class="sw"><i style="background:#070409"></i><small>Void</small></div>
+      <div class="sw"><i style="background:#4a0d22"></i><small>Oxblood</small></div>
+      <div class="sw"><i style="background:#c0334e"></i><small>Écarlate</small></div>
+      <div class="sw"><i style="background:#3d1746"></i><small>Violet</small></div>
+      <div class="sw"><i style="background:#c76a93"></i><small>Rose</small></div>
+      <div class="sw"><i style="background:#b8923f"></i><small>Or patiné</small></div>
+      <div class="sw"><i style="background:#2647d0"></i><small>Tatouage</small></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="sig">Le Fil Sans Fin · Yû · Maison des Ombres Pourpres</div>
+    <div class="dim">« Ce qui naît du désir ne doit rien à celui qui l'a fait naître. »</div>
+  </footer>
+
+</div>
+
+<script>
+// Opt into entrance animations only when JS runs; until then .reveal stays fully visible.
+document.documentElement.classList.add('js');
+(function(){
+  const els=[...document.querySelectorAll('.reveal')];
+  const show=el=>el.classList.add('in');
+  if(!('IntersectionObserver' in window)){els.forEach(show);return;}
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});
+  },{threshold:0});
+  els.forEach(el=>io.observe(el));
+  // reveal anything already in/above the viewport immediately
+  const sweep=()=>els.forEach(el=>{if(el.classList.contains('in'))return;
+    const r=el.getBoundingClientRect();
+    if(r.top < window.innerHeight) show(el);});
+  sweep();
+  window.addEventListener('load',()=>setTimeout(sweep,200));
+  // ultimate safety: never leave anything hidden
+  setTimeout(()=>els.forEach(show),4000);
+})();
+// embers
+const N=14;
+for(let i=0;i<N;i++){
+  const e=document.createElement('div');e.className='ember';
+  e.style.left=(Math.random()*100)+'vw';
+  e.style.bottom='-10px';
+  const d=10+Math.random()*16;
+  e.style.animationDuration=d+'s';
+  e.style.animationDelay=(-Math.random()*d)+'s';
+  const s=2+Math.random()*2;e.style.width=s+'px';e.style.height=s+'px';
+  document.body.appendChild(e);
+}
+</script>
+</body>
+</html>
